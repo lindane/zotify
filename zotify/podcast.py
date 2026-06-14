@@ -21,9 +21,10 @@ def get_episode_info(episode_id_str) -> Tuple[Optional[str], Optional[str]]:
         (raw, info) = Zotify.invoke_url(f'{EPISODE_INFO_URL}/{episode_id_str}')
     if not info:
         Printer.print(PrintChannel.ERRORS, "###   INVALID EPISODE ID   ###")
-    duration_ms = info[DURATION_MS]
+        return None, None
     if ERROR in info:
         return None, None
+    duration_ms = info[DURATION_MS]
     return fix_filename(info[SHOW][NAME]), duration_ms, fix_filename(info[NAME])
 
 

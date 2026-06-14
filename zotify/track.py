@@ -298,7 +298,7 @@ def download_track(mode: str, track_id: str, extra_keys=None, disable_progressba
 
 def convert_audio_format(filename) -> None:
     """ Converts raw audio into playable file """
-    temp_filename = f'{PurePath(filename).parent}.tmp'
+    temp_filename = f'{filename}.tmp'
     Path(filename).replace(temp_filename)
 
     download_format = Zotify.CONFIG.get_download_format().lower()

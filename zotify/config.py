@@ -251,7 +251,7 @@ class Config:
             else:
                 credentials_location = PurePath(system_paths[sys.platform] / 'credentials.json')
         else:
-            credentials_location = PurePath(Path.cwd()).joinpath(cls.get(CREDENTIALS_LOCATION))
+            credentials_location = PurePath(Path(cls.get(CREDENTIALS_LOCATION)).expanduser())
         Path(credentials_location.parent).mkdir(parents=True, exist_ok=True)
         return credentials_location
 
